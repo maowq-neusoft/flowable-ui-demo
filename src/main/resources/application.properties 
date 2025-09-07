@@ -1,0 +1,36 @@
+# 服务器配置
+server.port=8080
+server.servlet.context-path=/
+
+# 数据库配置
+spring.datasource.url=jdbc:h2:file:./data/flowable;AUTO_SERVER=TRUE
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+# H2 数据库控制台
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+# Flowable 配置
+flowable.database-schema-update=true
+flowable.async-executor-activate=true
+
+# REST API 路径配置
+flowable.rest.servlet.path=/flowable-api
+
+# UI 配置
+flowable.ui.app.idm-url=http://localhost:8080/flowable-idm
+flowable.ui.app.modeler-url=http://localhost:8080/flowable-modeler
+flowable.ui.app.task-url=http://localhost:8080/flowable-task
+flowable.ui.app.admin-url=http://localhost:8080/flowable-admin
+
+# 日志配置
+logging.level.org.flowable=INFO
+logging.level.org.springframework.web=INFO
+
+# Springdoc OpenAPI 配置
+springdoc.api-docs.enabled=true
+springdoc.swagger-ui.path=/swagger-ui.html
+# Flowable 自定义配置（可选）
+flowable.process-definition-cache-limit=512
